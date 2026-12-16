@@ -81,7 +81,7 @@ jobs:
               echo "CMAKE_CXX_COMPILER_LAUNCHER=sccache" >> "$GITHUB_ENV" ;;
           esac
       - name: Compiler cache
-        uses: hendrikmuhs/ccache-action@v1.2.26
+        uses: hendrikmuhs/ccache-action@v1.2.28
         with:
           key: ${{ matrix.platform.name }}
           variant: ${{ runner.os == 'Windows' && 'sccache' || 'ccache' }}
@@ -90,7 +90,7 @@ jobs:
         if: runner.os == 'Windows'
         uses: ilammy/msvc-dev-cmd@v1.13.0
       - name: Build wheels
-        uses: pypa/cibuildwheel@v4.3.5
+        uses: pypa/cibuildwheel@v4.4.0
         env:
           CIBW_BUILD: ${{ matrix.python }}-${{ matrix.platform.build }}
           # Linux builds run in containers: ccache installed there, cache on the host (/host)
